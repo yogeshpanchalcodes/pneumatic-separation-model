@@ -4,6 +4,10 @@ A particle-level model of the pulsated pneumatic separator of Zhu et al. (2021),
 
 ![Foils in the separator in steady and in pulsed air flow](separator_animation.gif)
 
+## Final report
+
+The final report of the project (December 2026) is [`Particle_Separator_Final_Report_Collective.pdf`](Particle_Separator_Final_Report_Collective.pdf). The notebook `Particle_Separator_Final_Report_Collective.ipynb` has the same text together with the final model and the calibration code.
+
 ## Interactive version
 
 The multi-particle model also runs in the browser, written in JavaScript with the same equations as the notebook. It needs no installation.
@@ -16,13 +20,24 @@ The page follows the same 200 foils in two columns, one with steady and one with
 
 | File | Content |
 |---|---|
-| `Project_Check_In_Final_Project.ipynb` | The project notebook with the model, the code and all results |
+| `Particle_Separator_Final_Report_Collective.pdf` | The final report (7 pages) |
+| `Particle_Separator_Final_Report_Collective.ipynb` | The final notebook with the report text, the final model and the calibration code |
+| `Separator_Orientation_Animation_Public.html` | Animation of single foils at fixed inclinations of 0°, 45° and 90°, described at the end of the final report. [Open it in the browser](https://yogeshpanchalcodes.github.io/pneumatic-separation-model/Separator_Orientation_Animation_Public.html) |
+| `Project_Check_In_Final_Project.ipynb` | The check-in notebook (November 2026) with the earlier multi-particle model, its code and all results |
 | `separator_animation.mp4` | Short video (82 s) that explains the separator, shows 200 foils in steady and in pulsed air flow at 70 m³/h, repeats the test at nine flow rates and compares the model with measurements |
 | `separator_animation.gif` | The simulation part of the video, shown above |
 | `index.html` | The interactive version of the model, the page linked above |
 | `film_poster.jpg` | Still image that the interactive page shows before the video starts |
 
-## The model in brief
+## The final model in brief
+
+- Reduced-order model of single foils on the centerline of the column, with a prescribed pulsating air flow.
+- Drag law for nonspherical particles from Hölzer and Sommerfeld (2008), in the crosswise-sphericity form printed by E et al. (2025).
+- Foil populations with sampled width, lognormal thickness and a fixed random inclination for each foil.
+- Explicit midpoint (RK2) time stepping, accelerated with Numba.
+- Coarse-to-fine grid search over pulse frequency, pulse amplitude and median foil thickness, scored against the recovery and grade curves of Zhu et al.
+
+## The check-in model in brief
 
 - Force balance on each foil with drag, gravity, buoyancy, pressure-gradient force and added mass (Li et al., 2023).
 - Drag law for foils from the equivalent diameter method of Zhu et al. (2021), checked against their measured suspension velocities.
@@ -32,9 +47,9 @@ The page follows the same 200 foils in two columns, one with steady and one with
 
 ## How to run
 
-Open the notebook in Google Colab and choose Runtime > Run all. It needs only NumPy, SciPy, pandas, Matplotlib and JAX, which Colab provides. The run takes about 11 minutes on Colab's CPU runtime.
+Open a notebook in Google Colab and choose Runtime > Run all. The check-in notebook needs only NumPy, SciPy, pandas, Matplotlib and JAX, which Colab provides. Its run takes about 11 minutes on Colab's CPU runtime. The final notebook needs NumPy, pandas, Matplotlib and Numba. Set `RUN_FULL_SEARCH = False` in it for a quick test in place of the full parameter search.
 
-To use the interactive page offline, download the repository and open `index.html` in a browser.
+To use the interactive page offline, download the repository and open `index.html` in a browser. The orientation animation opens the same way.
 
 ## References
 
@@ -42,4 +57,8 @@ Zhu, X.; Zhang, C.; Feng, P.; Yang, X.; Yang, X. A Novel Pulsated Pneumatic Sepa
 
 Li, D.; Wang, L.; Wei, L.; Qu, Q.; Wang, J. A Study of the Dynamic Mechanism in Low-Rank Coal Separation with Varying-Diameter Pulsed Airflow Separator. *Coal Preparation Technology* 2023, 51 (2), 9–13.
 
-The full reference list is in the notebook.
+Hölzer, A.; Sommerfeld, M. New Simple Correlation Formula for the Drag Coefficient of Non-Spherical Particles. *Powder Technology* 2008, 184 (3), 361–365.
+
+E, D.; Xiao, Y.; Fan, Y.; Yin, M.; Liu, S.; Cui, J.; Zou, R.; Huang, F. Numerical Investigation and Optimization of Vertical Pneumatic Separation of Film-Like Particles in Lithium Iron Phosphate Battery Recycling. *Separation and Purification Technology* 2025, 361, 131551.
+
+The full reference lists are in the notebooks.
