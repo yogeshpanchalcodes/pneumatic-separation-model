@@ -21,7 +21,7 @@ The page follows the same 200 foils in two columns, one with steady and one with
 | File | Content |
 |---|---|
 | `Particle_Separator_Final_Report_Collective.pdf` | The final report (7 pages) |
-| `Particle_Separator_Final_Report_Collective.ipynb` | The final notebook with the report text, the final model and the calibration code |
+| `Particle_Separator_Final_Report_Collective.ipynb` | The final notebook with the report text, the final model, the calibration code and the separate search for the two smaller size fractions |
 | `Separator_Orientation_Animation_Public.html` | Animation of single foils at fixed inclinations of 0°, 45° and 90°, described at the end of the final report. [Open it in the browser](https://yogeshpanchalcodes.github.io/pneumatic-separation-model/Separator_Orientation_Animation_Public.html) |
 | `Project_Check_In_Final_Project.ipynb` | The check-in notebook (November 2026) with the earlier multi-particle model, its code and all results |
 | `separator_animation.mp4` | Short video (82 s) that explains the separator, shows 200 foils in steady and in pulsed air flow at 70 m³/h, repeats the test at nine flow rates and compares the model with measurements |
@@ -36,6 +36,7 @@ The page follows the same 200 foils in two columns, one with steady and one with
 - Foil populations with sampled width, lognormal thickness and a fixed random inclination for each foil.
 - Explicit midpoint (RK2) time stepping, accelerated with Numba.
 - Coarse-to-fine grid search over pulse frequency, pulse amplitude and median foil thickness, scored against the recovery and grade curves of Zhu et al.
+- A second search over pulse frequency and pulse amplitude for the 1.0–1.5 mm and 0.25–1.0 mm fractions, with the median thickness fixed at 90 µm.
 
 ## The check-in model in brief
 
@@ -47,7 +48,7 @@ The page follows the same 200 foils in two columns, one with steady and one with
 
 ## How to run
 
-Open a notebook in Google Colab and choose Runtime > Run all. The check-in notebook needs only NumPy, SciPy, pandas, Matplotlib and JAX, which Colab provides. Its run takes about 11 minutes on Colab's CPU runtime. The final notebook needs NumPy, pandas, Matplotlib and Numba. Set `RUN_FULL_SEARCH = False` in it for a quick test in place of the full parameter search.
+Open a notebook in Google Colab and choose Runtime > Run all. The check-in notebook needs only NumPy, SciPy, pandas, Matplotlib and JAX, which Colab provides. Its run takes about 11 minutes on Colab's CPU runtime. The final notebook needs NumPy, pandas, Matplotlib and Numba. Set `RUN_FULL_SEARCH = False` and `RUN_CLASS_SEARCH = False` in it for a quick test in place of the full parameter searches.
 
 To use the interactive page offline, download the repository and open `index.html` in a browser. The orientation animation opens the same way.
 
