@@ -2,7 +2,7 @@
 
 A particle-level model of the pulsated pneumatic separator of Zhu et al. (2021), which separates the aluminum and copper foils of crushed lithium-ion batteries. Air flows upward through a column with a variable-diameter section. Aluminum leaves at the top and copper falls to the bottom.
 
-![Foils in the separator in steady and in pulsed air flow](separator_animation.gif)
+![800 foils of the final model in the separator, in pulsed air flow](separator_animation.gif)
 
 ## Final report
 
@@ -10,11 +10,11 @@ The final report of the project (December 2026) is [`Particle_Separator_Final_Re
 
 ## Interactive version
 
-The multi-particle model also runs in the browser, written in JavaScript with the same equations as the notebook. It needs no installation.
+The multi-particle model of the check-in also runs in the browser, written in JavaScript with the same equations as the check-in notebook. It needs no installation.
 
 **[Open the Pulsed Air Separator Lab](https://yogeshpanchalcodes.github.io/pneumatic-separation-model/)**
 
-The page follows the same 200 foils in two columns, one with steady and one with pulsed air flow. The reader can change the air flow rate, the pulse strength and the pulse frequency, see at which settings the separator works, and compare the model with the measurements of Zhu et al. The video is at the end of the page.
+The page follows the same 200 foils in two columns, one with steady and one with pulsed air flow. The reader can change the air flow rate, the pulse strength and the pulse frequency, see at which settings the separator works, and compare the model with the measurements of Zhu et al. The video of the final model is at the end of the page.
 
 ## What is in this repository
 
@@ -24,7 +24,7 @@ The page follows the same 200 foils in two columns, one with steady and one with
 | `Particle_Separator_Final_Report_Collective.ipynb` | The final notebook with the report text, the final model, the calibration code and the separate search for the two smaller size fractions |
 | `Separator_Orientation_Animation_Public.html` | Animation of single foils at fixed inclinations of 0°, 45° and 90°, described at the end of the final report. [Open it in the browser](https://yogeshpanchalcodes.github.io/pneumatic-separation-model/Separator_Orientation_Animation_Public.html) |
 | `Project_Check_In_Final_Project.ipynb` | The check-in notebook (November 2026) with the earlier multi-particle model, its code and all results |
-| `separator_animation.mp4` | Short video (82 s) that explains the separator, shows 200 foils in steady and in pulsed air flow at 70 m³/h, repeats the test at nine flow rates and compares the model with measurements |
+| `separator_animation.mp4` | Short video (102 s) of the final model. It explains the separator, shows why every foil has its own hover speed, follows 800 foils in pulsed air flow at 90 m³/h, repeats the run at five flow rates, shows the parameter search and compares the model with measurements |
 | `separator_animation.gif` | The simulation part of the video, shown above |
 | `index.html` | The interactive version of the model, the page linked above |
 | `film_poster.jpg` | Still image that the interactive page shows before the video starts |
