@@ -20,7 +20,7 @@ The page follows the same 200 foils in two columns, one with steady and one with
 
 | File | Content |
 |---|---|
-| `Particle_Separator_Final_Report_Collective.pdf` | The final report (7 pages) |
+| `Particle_Separator_Final_Report_Collective.pdf` | The final report (8 pages) |
 | `Particle_Separator_Final_Report_Collective.ipynb` | The final notebook with the report text, the final model, the calibration code and the separate search for the two smaller size fractions |
 | `Separator_Orientation_Animation_Public.html` | Animation of single foils at fixed inclinations of 0°, 45° and 90°, described at the end of the final report. [Open it in the browser](https://yogeshpanchalcodes.github.io/pneumatic-separation-model/Separator_Orientation_Animation_Public.html) |
 | `Project_Check_In_Final_Project.ipynb` | The check-in notebook (November 2026) with the earlier multi-particle model, its code and all results |
